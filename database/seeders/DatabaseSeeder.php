@@ -1,4 +1,3 @@
-
 <?php
 
 namespace Database\Seeders;
@@ -11,18 +10,20 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // Create a test user.
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Create a test user only if it does not already exist.
+        if (!User::where('email', 'test@example.com')->exists()) {
+            User::factory()->create([
+                'name' => 'Test User',
+                'email' => 'test@example.com',
+            ]);
+        }
 
         // Add sample organization events.
         $this->call(OrganizationEventSeeder::class);
+
+        // Add sample event registrations.
+        $this->call(EventRegistrationSeeder::class);
     }
 }

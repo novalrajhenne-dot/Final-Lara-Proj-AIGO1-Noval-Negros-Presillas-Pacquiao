@@ -21,7 +21,7 @@ class OrganizationEventController extends Controller
             })
             ->orderBy('event_date')
             ->paginate(8)
-            ->withQueryString(); // keeps the search on page 2, 3...
+            ->withQueryString();
 
         return view('events.index', compact('events', 'search'));
     }
@@ -57,10 +57,10 @@ class OrganizationEventController extends Controller
 
     public function destroy(Request $request, OrganizationEvent $event)
     {
-        // Server-side check: Staff get "403 Forbidden"
+        // Staff cannot delete events.
         abort_unless($request->user()->role === 'admin', 403);
 
-        // Don't delete events that already have registrations
+        // Prevent deletion if the event has registrations.
         if (class_exists(\App\Models\EventRegistration::class) && $event->registrations()->exists()) {
             return back()->with('error', 'This event has registrations and cannot be deleted.');
         }
@@ -83,6 +83,3 @@ class OrganizationEventController extends Controller
         ]);
     }
 }
-
-Route::resource('events', OrganizationEventController::class)
-    ->parameters(['events' => 'event'])->middleware('auth');

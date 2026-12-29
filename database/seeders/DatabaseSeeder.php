@@ -1,3 +1,4 @@
+
 <?php
 
 namespace Database\Seeders;
@@ -15,11 +16,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
+        // Create a test user.
         User::factory()->create([
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+        // Add sample organization events.
+        $this->call(OrganizationEventSeeder::class);
     }
 }
